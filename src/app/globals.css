@@ -13,6 +13,7 @@
   --color-text: #253247;
   --color-text-muted: #5c6b7d;
   --color-border: #dbe4eb;
+  --color-control-border: #7a8a9d;
   --color-focus: #163a5f;
   --color-error: #b3261e;
   --color-error-soft: #fdf2f1;
@@ -30,7 +31,7 @@
   --text-3xl: 2rem;
   --text-4xl: 2.5rem;
   --text-5xl: 3rem;
-  --leading-tight: 1.15;
+  --leading-tight: 1.1;
   --leading-snug: 1.35;
   --leading-normal: 1.6;
   --weight-regular: 400;
@@ -56,18 +57,10 @@
   --header-height: 68px;
   --section-spacing: 56px;
 
-  /* Borders and shadows */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 1rem;
-  --radius-full: 999px;
-  --shadow-sm: 0 1px 2px rgb(22 58 95 / 8%);
-  --shadow-md: 0 8px 20px rgb(22 58 95 / 10%);
-  --shadow-lg: 0 18px 40px rgb(22 58 95 / 14%);
-
-  /* Motion */
+  /* Borders and motion */
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --transition-fast: 150ms ease;
-  --transition-base: 200ms ease;
 }
 
 *,
@@ -111,6 +104,8 @@ h6 {
   color: var(--color-primary);
   font-weight: var(--weight-bold);
   line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 p {
@@ -136,8 +131,21 @@ textarea {
   font: inherit;
 }
 
-button {
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled) {
   cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  cursor: not-allowed;
 }
 
 img,
@@ -147,8 +155,8 @@ svg {
 }
 
 ::selection {
-  background-color: var(--color-secondary);
-  color: var(--color-surface);
+  background-color: var(--color-secondary-soft);
+  color: var(--color-primary);
 }
 
 :focus-visible {

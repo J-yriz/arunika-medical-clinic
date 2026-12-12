@@ -1,0 +1,114 @@
+.wrapper {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  text-align: left;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.trigger:hover {
+  border-color: var(--color-primary);
+}
+
+.trigger:focus-visible,
+.trigger[aria-expanded="true"] {
+  border-color: transparent;
+  outline: none;
+  box-shadow: inset 0 -2px 0 0 var(--color-primary);
+}
+
+.trigger[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background-color: var(--color-error-soft);
+}
+
+.trigger[aria-invalid="true"]:focus-visible,
+.trigger[aria-invalid="true"][aria-expanded="true"] {
+  border-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--color-error);
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: var(--color-text-muted);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.trigger[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.listbox {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: 20;
+  padding: var(--space-1);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.option[data-active] {
+  background-color: var(--color-primary-soft);
+}
+
+.option[aria-selected="true"] {
+  color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.check {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--color-secondary-dark);
+}

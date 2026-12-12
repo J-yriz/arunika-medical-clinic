@@ -48,26 +48,21 @@ export default function Navbar() {
           >
             <span className={styles.brandMark} aria-hidden="true">
               <svg
-                width="24"
-                height="24"
+                width="26"
+                height="26"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
               >
                 <path
-                  d="M12 5v14M5 12h14"
+                  d="M12 4v16M4 12h16"
                   stroke="currentColor"
-                  strokeWidth="2.4"
+                  strokeWidth="2.6"
                   strokeLinecap="round"
                 />
               </svg>
             </span>
-            <span className={styles.brandText}>
-              <span className={styles.brandName}>Arunika Medical Clinic</span>
-              <span className={styles.brandTagline}>
-                Modern Family Healthcare
-              </span>
-            </span>
+            <span className={styles.brandName}>Arunika Medical Clinic</span>
           </a>
 
           <button
@@ -82,8 +77,8 @@ export default function Navbar() {
             onClick={() => setIsMenuOpen((open) => !open)}
           >
             <svg
-              width="22"
-              height="22"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -104,6 +99,7 @@ export default function Navbar() {
                 </>
               )}
             </svg>
+            <span>{isMenuOpen ? "Close" : "Menu"}</span>
           </button>
 
           <nav

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CLINIC } from "@/lib/clinic";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -6,7 +7,10 @@ export default function Hero() {
     <section id="home" className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.inner}`}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Welcome to Arunika Medical Clinic</p>
+          <p className={styles.index}>
+            <span className={styles.indexNumber}>01</span>
+            <span>Clinic profile</span>
+          </p>
           <h1 id="hero-title" className={styles.title}>
             Your Health, Our Priority.
           </h1>
@@ -22,6 +26,17 @@ export default function Hero() {
               Explore Our Services
             </a>
           </div>
+
+          <dl className={styles.facts}>
+            <div className={styles.fact}>
+              <dt>Location</dt>
+              <dd>Semarang, Indonesia</dd>
+            </div>
+            <div className={styles.fact}>
+              <dt>Weekday hours</dt>
+              <dd>{CLINIC.hours[0]}</dd>
+            </div>
+          </dl>
         </div>
 
         <div className={styles.visual}>
@@ -30,7 +45,8 @@ export default function Hero() {
               src="/images/hero-consultation.webp"
               alt="Doctor speaking with a patient during a consultation in a modern clinic"
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 768px) 500px, calc(100vw - 40px)"
               className={styles.image}
             />

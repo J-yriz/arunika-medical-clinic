@@ -71,20 +71,26 @@ export default function Services() {
     >
       <div className="container">
         <header className={styles.head}>
-          <p className={styles.eyebrow}>WHAT WE OFFER</p>
-          <h2 id="services-title" className={styles.title}>
-            Healthcare Services for Everyone.
-          </h2>
-          <p className={styles.description}>
-            Explore our healthcare services designed to support your everyday
-            well-being.
+          <p className={styles.index}>
+            <span className={styles.indexNumber}>02</span>
+            <span>Services</span>
           </p>
+          <div className={styles.headRow}>
+            <h2 id="services-title" className={styles.title}>
+              Healthcare services for everyone.
+            </h2>
+            <p className={styles.description}>
+              Explore our healthcare services designed to support your everyday
+              well-being.
+            </p>
+          </div>
         </header>
 
         <ul className={styles.grid}>
-          {SERVICES.map((service) => (
+          {SERVICES.map((service, index) => (
             <li key={service.title} className={styles.item}>
               <ServiceCard
+                index={String(index + 1).padStart(2, "0")}
                 icon={service.icon}
                 title={service.title}
                 description={service.description}

@@ -1,19 +1,14 @@
 "use client";
 
-import {
-  type ChangeEvent,
-  type FormEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type FormEvent, useRef, useState } from "react";
+import DatePicker from "@/components/ui/DatePicker";
+import ServiceSelect from "@/components/ui/ServiceSelect";
 import {
   emptyFormValues,
   FIELD_ORDER,
   type FieldName,
   type FormErrors,
   type FormValues,
-  localDateString,
   MESSAGE_MAX_LENGTH,
   SERVICE_OPTIONS,
   validateForm,
@@ -37,35 +32,20 @@ export default function AppointmentForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
-  const dateInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    if (dateInputRef.current) {
-      dateInputRef.current.min = localDateString();
-    }
-  }, []);
+  function updateField(field: FieldName, value: string) {
+    setValues((current) => ({ ...current, [field]: value }));
+    setIsSubmitted(false);
+    setErrors((current) => {
+      if (!current[field]) {
+        return current;
+      }
 
-  function handleChange(field: FieldName) {
-    return (
-      event: ChangeEvent<
-        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-      >,
-    ) => {
-      const { value } = event.target;
+      const next = { ...current };
+      delete next[field];
 
-      setValues((current) => ({ ...current, [field]: value }));
-      setIsSubmitted(false);
-      setErrors((current) => {
-        if (!current[field]) {
-          return current;
-        }
-
-        const next = { ...current };
-        delete next[field];
-
-        return next;
-      });
-    };
+      return next;
+    });
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -109,12 +89,10 @@ export default function AppointmentForm() {
       onSubmit={handleSubmit}
       noValidate
     >
-      <div className={styles.legend}>
-        <p className={styles.legendText}>
-          Fields marked with an asterisk (<span aria-hidden="true">*</span>) are
-          required.
-        </p>
-      </div>
+      <p className={styles.legendText}>
+        Fields marked with an asterisk (<span aria-hidden="true">*</span>) are
+        required.
+      </p>
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor={FIELD_IDS.fullName}>
@@ -129,7 +107,7 @@ export default function AppointmentForm() {
           type="text"
           className={styles.input}
           value={values.fullName}
-          onChange={handleChange("fullName")}
+          onChange={(event) => updateField("fullName", event.target.value)}
           aria-invalid={errors.fullName ? "true" : undefined}
           aria-describedby={describe("fullName")}
           autoComplete="name"
@@ -155,7 +133,7 @@ export default function AppointmentForm() {
           type="email"
           className={styles.input}
           value={values.email}
-          onChange={handleChange("email")}
+          onChange={(event) => updateField("email", event.target.value)}
           aria-invalid={errors.email ? "true" : undefined}
           aria-describedby={describe("email")}
           autoComplete="email"
@@ -181,7 +159,7 @@ export default function AppointmentForm() {
           type="tel"
           className={styles.input}
           value={values.phone}
-          onChange={handleChange("phone")}
+          onChange={(event) => updateField("phone", event.target.value)}
           aria-invalid={errors.phone ? "true" : undefined}
           aria-describedby={describe("phone")}
           autoComplete="tel"
@@ -201,23 +179,14 @@ export default function AppointmentForm() {
             *
           </span>
         </label>
-        <select
+        <ServiceSelect
           id={FIELD_IDS.service}
-          name="service"
-          className={styles.input}
           value={values.service}
-          onChange={handleChange("service")}
-          aria-invalid={errors.service ? "true" : undefined}
-          aria-describedby={describe("service")}
-          required
-        >
-          <option value="">Select a service</option>
-          {SERVICE_OPTIONS.map((service) => (
-            <option key={service} value={service}>
-              {service}
-            </option>
-          ))}
-        </select>
+          options={SERVICE_OPTIONS}
+          onChange={(value) => updateField("service", value)}
+          invalid={Boolean(errors.service)}
+          describedBy={describe("service")}
+        />
         {errors.service && (
           <p id={`${FIELD_IDS.service}-error`} className={styles.error}>
             {errors.service}
@@ -232,17 +201,12 @@ export default function AppointmentForm() {
             *
           </span>
         </label>
-        <input
+        <DatePicker
           id={FIELD_IDS.date}
-          name="date"
-          type="date"
-          ref={dateInputRef}
-          className={styles.input}
           value={values.date}
-          onChange={handleChange("date")}
-          aria-invalid={errors.date ? "true" : undefined}
-          aria-describedby={describe("date")}
-          required
+          onChange={(value) => updateField("date", value)}
+          invalid={Boolean(errors.date)}
+          describedBy={describe("date")}
         />
         {errors.date && (
           <p id={`${FIELD_IDS.date}-error`} className={styles.error}>
@@ -260,7 +224,7 @@ export default function AppointmentForm() {
           name="message"
           className={`${styles.input} ${styles.textarea}`}
           value={values.message}
-          onChange={handleChange("message")}
+          onChange={(event) => updateField("message", event.target.value)}
           aria-invalid={errors.message ? "true" : undefined}
           aria-describedby={describe("message")}
           rows={4}

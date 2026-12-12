@@ -1,5 +1,4 @@
 .footer {
-  border-top: 3px solid var(--color-secondary);
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
@@ -21,22 +20,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  border-radius: var(--radius-md);
+  min-height: 44px;
 }
 
 .brandMark {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(
-    145deg,
-    var(--color-secondary) 0%,
-    var(--color-secondary-dark) 100%
-  );
-  color: var(--color-surface);
+  color: var(--color-secondary);
 }
 
 .brandText {
@@ -47,19 +38,16 @@
 
 .brandName {
   color: var(--color-surface);
-  font-size: var(--text-base);
+  font-size: 1.0625rem;
   font-weight: var(--weight-bold);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   line-height: var(--leading-tight);
 }
 
 .brandTagline {
   color: #b9c8d6;
-  font-size: 0.625rem;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.13em;
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  line-height: 1.4;
 }
 
 .description {
@@ -74,51 +62,45 @@
 }
 
 .columnTitle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: var(--color-surface);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+  color: #b9c8d6;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.1em;
   line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.columnTitle::after {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 2px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-secondary);
-  content: "";
 }
 
 .linkList {
   display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
+  gap: 0;
+  margin-top: var(--space-4);
 }
 
 .link {
-  display: inline-block;
-  padding-block: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #d7e2ec;
   font-size: var(--text-sm);
   line-height: 1.5;
-  transition: color var(--transition-fast);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--transition-fast),
+    text-decoration-color var(--transition-fast);
 }
 
 .link:hover {
-  color: #9fe0d6;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--color-surface);
+  text-decoration-color: var(--color-secondary);
 }
 
 .contact {
   display: grid;
   gap: var(--space-3);
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   color: #d7e2ec;
   font-size: var(--text-sm);
   font-style: normal;
