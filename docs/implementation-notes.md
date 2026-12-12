@@ -2,16 +2,18 @@
 
 **Project:** WEB-051 Individual Technical Assessment  
 **Document:** Implementation Notes  
-**Status:** Task 3.1 complete — Quality assurance passed  
-**Last Updated:** 11 December 2026
+**Status:** Final Submission Preparation
+**Last Updated:** 12 December 2026
+**GitHub repository:** <https://github.com/J-yriz/arunika-medical-clinic> (`main`)
+**Publication:** Source code published to GitHub.
 
 ---
 
 ## 1. Project Overview
 
-Arunika Medical Clinic is a fictional single-page clinic website built with Next.js and TypeScript. The website will introduce the clinic, present three healthcare services, and provide a demonstration appointment request form.
+Arunika Medical Clinic is a fictional single-page clinic website built with Next.js and TypeScript. The website introduces the clinic, presents three healthcare services, and provides a demonstration appointment request form.
 
-**Implementation status:** Day 2 complete. Project setup, global design system, responsive navbar, Hero, Services, Contact, appointment form, and Footer are implemented.
+**Implementation status:** Day 3 — Final Submission Preparation. Website implementation, Task 3.1 QA, and GitHub publication are complete.
 
 Reference documents:
 
@@ -158,7 +160,6 @@ The Footer is a server component mounted in the root layout after the page conte
 - Appointment requests are demonstration-only and will not be transmitted or stored.
 - The preferred date field uses the browser's native date control, so its displayed format follows the browser locale while the value stays `YYYY-MM-DD`.
 - Navbar, Hero, Services, Contact, and final page screenshots exist in `screenshots/`.
-- The project has no configured Git remote at this stage.
 
 ---
 
@@ -202,11 +203,11 @@ The Footer is a server component mounted in the root layout after the page conte
 
 ### 11.3 Responsive results
 
-| Viewport | Horizontal overflow | Off-screen elements | Layout |
-| -------- | ------------------- | ------------------- | ------ |
-| 360x800 | None | None | Single-column; hamburger usable; form and footer fit |
-| 768x1024 | None | None | Desktop navbar fits; Services and Footer use multi-column grids |
-| 1280x900 | None | None | Three service cards at equal 357px widths; two-column Contact; three-column Footer |
+| Viewport | Horizontal overflow | Off-screen elements | Layout                                                                             |
+| -------- | ------------------- | ------------------- | ---------------------------------------------------------------------------------- |
+| 360x800  | None                | None                | Single-column; hamburger usable; form and footer fit                               |
+| 768x1024 | None                | None                | Desktop navbar fits; Services and Footer use multi-column grids                    |
+| 1280x900 | None                | None                | Three service cards at equal 357px widths; two-column Contact; three-column Footer |
 
 Anchor targets land at `84–96px`, clear of the sticky header (69–81px tall) at every viewport. No clipped text was found; the only element flagged by the clipping scan was the visually hidden `sr-only` footer heading.
 
@@ -254,4 +255,3 @@ No functional, responsive, accessibility, security, or build defects were found.
 - Services cards are informational and not interactive.
 - The native date input displays the browser locale format while the stored value stays `YYYY-MM-DD`.
 - Chrome can log the preload warning described in 11.6 after resizing across breakpoints; it has no functional impact.
-- The project has no configured Git remote.

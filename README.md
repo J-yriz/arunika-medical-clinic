@@ -2,19 +2,20 @@
 
 Responsive single-page website for a fictional medical clinic in Semarang, Indonesia. The website introduces the clinic, presents three healthcare services, and provides a demonstration appointment request form.
 
-Day 2 is complete: all three primary sections, the navigation, and the footer are implemented. Appointment requests are demonstration-only and are never sent or stored.
+Day 3 — Final Submission Preparation. Website implementation is complete, and Task 3.1 QA passed. Appointment requests are demonstration-only and are never sent or stored.
 
 ## Assessment Information
 
-| Item            | Detail                                          |
-| --------------- | ----------------------------------------------- |
-| Project         | Arunika Medical Clinic                          |
-| Assessment      | WEB-051 — Individual Web Development Assessment |
-| Project type    | Fictional clinic business website               |
-| Framework       | Next.js 16.5.1 (App Router)                     |
-| Language        | TypeScript 5.9.3                                |
-| Package manager | Yarn 1.22.22                                    |
-| Status          | Day 2 complete — QA passed (Task 3.1)           |
+| Item            | Detail                                                                            |
+| --------------- | --------------------------------------------------------------------------------- |
+| Project         | Arunika Medical Clinic                                                            |
+| Assessment      | WEB-051 — Individual Web Development Assessment                                   |
+| Project type    | Fictional clinic business website                                                 |
+| Framework       | Next.js 16.5.1 (App Router)                                                       |
+| Language        | TypeScript 5.9.3                                                                  |
+| Package manager | Yarn 1.22.22                                                                      |
+| GitHub          | [J-yriz/arunika-medical-clinic](https://github.com/J-yriz/arunika-medical-clinic) |
+| Status          | Day 3 — Final Submission Preparation; Task 3.1 QA passed                          |
 
 ## Technology Stack
 
@@ -122,7 +123,7 @@ Demonstration behavior:
 Requirements: Node.js `20.9.0` or newer and Yarn `1.22.22`.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/J-yriz/arunika-medical-clinic.git
 cd arunika-medical-clinic
 yarn install
 ```
@@ -169,18 +170,18 @@ Manual checks performed at `360px`, `768px`, and `1280px`:
 
 QA was run on 11 December 2026 against the production build served with `yarn start`.
 
-| Area | Result |
-| ---- | ------ |
-| `yarn lint` | Pass |
-| `yarn typecheck` | Pass |
-| `yarn build` | Pass, no warnings; `/` statically prerendered |
-| Functional flows | Pass: navbar, mobile menu, hero, services, contact, form, footer |
-| Form validation | Pass: required fields, name trim, email, Indonesian phone, service whitelist, dates, 500-character limit |
-| Responsive at 360x800, 768x1024, 1280x900 | Pass: no horizontal overflow, no off-screen or overlapping content |
-| Anchors | Pass: all 11 same-page links resolve; headings clear the sticky header |
-| Accessibility | Pass: heading order, labels, keyboard order, focus indicators, ARIA, alt text, contrast, reduced motion |
-| Console and network | 0 errors, 0 hydration warnings, all requests `200` |
-| Privacy | 0 network requests, 0 storage writes, and 0 logs on form submission |
+| Area                                      | Result                                                                                                   |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `yarn lint`                               | Pass                                                                                                     |
+| `yarn typecheck`                          | Pass                                                                                                     |
+| `yarn build`                              | Pass, no warnings; `/` statically prerendered                                                            |
+| Functional flows                          | Pass: navbar, mobile menu, hero, services, contact, form, footer                                         |
+| Form validation                           | Pass: required fields, name trim, email, Indonesian phone, service whitelist, dates, 500-character limit |
+| Responsive at 360x800, 768x1024, 1280x900 | Pass: no horizontal overflow, no off-screen or overlapping content                                       |
+| Anchors                                   | Pass: all 11 same-page links resolve; headings clear the sticky header                                   |
+| Accessibility                             | Pass: heading order, labels, keyboard order, focus indicators, ARIA, alt text, contrast, reduced motion  |
+| Console and network                       | 0 errors, 0 hydration warnings, all requests `200`                                                       |
+| Privacy                                   | 0 network requests, 0 storage writes, and 0 logs on form submission                                      |
 
 Chrome can log a Hero image preload warning after resizing an open page across breakpoints, because the browser keeps the previously selected image candidate while the preload uses the new candidate. Clean loads at `360px` and `1280px` request exactly one matching image and log no warning, so no code change was made. Full details are in `docs/implementation-notes.md` section 11.
 
@@ -200,6 +201,5 @@ Chrome can log a Hero image preload warning after resizing an open page across b
 - No backend, database, authentication, or external service is used.
 - The preferred date field uses the browser's native date control, so its displayed format follows the browser locale while the value remains `YYYY-MM-DD`.
 - Chrome may log the Hero image preload warning described above after resizing across breakpoints; it has no functional impact.
-- The project has no configured Git remote at this stage.
 
 All business information, contact details, and visual content are fictional and intended for demonstration only.
